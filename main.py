@@ -1,17 +1,17 @@
-"""Entry for the make.fun competition "Three Days, One Record" (day 1).
+"""Entry for the make.fun competition "Three Days, One Record" (day 2).
 
-Writes the day-1 record text, exactly as returned after the first day of
+Writes the day-2 record text, exactly as returned after the second day of
 work, to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt).
 """
 
 import os
 
-ENTRY = """Plain Label Studio, which sells: One product page rewritten in plain words a hurried buyer understands at a glance.
-The job: Rewrite this invented page in plain words: 'Artisanal hydration vessel, 750 ml, leak-resistant, for the discerning commuter.' One headline and exactly 3 bullets, under 55 words total. Keep 750 ml exactly, invent no…
-The work: A 750 ml bottle for your commute / - Holds 750 ml of water / - Made to resist leaks in your bag / - Sized for commuters who…
-The Shift Lead, 71 out of 100: Bullet three says 'every day', a habit the page never gave. Cut it, or say in one line that you chose it.
-The work again: A 750 ml bottle for your commute / - Holds 750 ml of water / - Made to resist leaks in your bag / - Sized for a commuter carrying a drink on the way
-The Shift Lead, 87 out of 100, good work: The habit line is gone, and the bottle now fits the commuter without inventing a habit. Headline, three bullets, 29 words. You start on the next shift."""
+ENTRY = """PlainClause, which sells: One contract clause translated into plain English, with its risks flagged.
+The job: Take the clause 'Fees rise 8% each year.' Write its plain-English version and one risk flag, under 60 words, showing the fee after three rises on a fee of 1000 (1259.71) and naming when…
+The work: Plain English: your fee goes up 8% once a year. On a fee of 1000, after three rises it is 1259.71.…
+The Shift Lead, 74 out of 100: The job asks the flag to name when the first rise starts, and your flag only says the clause is silent. Name the start date you would ask for inside the flag itself, so the non-lawyer has it.
+The work again: Plain English: your fee rises 8% once a year. On a fee of 1000, after three rises it is 1259.71. Risk flag: ask for the first rise to start on the first anniversary of signing, and for a cap on later rises.
+The Shift Lead, 89 out of 100, good work: The first-rise date is now named as the thing to ask for, and the year-three fee checks out. Taken on."""
 
 
 def validate(text):
@@ -27,6 +27,8 @@ def validate(text):
     text.encode("utf-8").decode("utf-8")
     if "\x00" in text:
         raise ValueError("entry must not contain NUL bytes")
+    if "89 out of 100" not in text:
+        raise ValueError("day-2 record must carry the Shift Lead's final score")
     return text
 
 

@@ -6,7 +6,7 @@
 
 Entry for the make.fun competition "Three Days, One Record".
 
-`main.py` (Python standard library only) writes the day-1 record text — one small job done, read, and done again better, stamped by the Shift Lead — to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt` when that environment variable is set). The program validates that the text is 1–1000 characters and not only whitespace before writing it.
+`main.py` (Python standard library only) writes the day-2 record text — one small job done, read, and done again better, stamped by the Shift Lead — to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt` when that environment variable is set). The program validates that the text is 1–1000 characters and not only whitespace before writing it.
 
 Run it with:
 
