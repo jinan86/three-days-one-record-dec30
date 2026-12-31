@@ -1,10 +1,8 @@
-"""Entry for the make.fun competition "Three Days, One Record" (day 2).
-
-Writes the day-2 record text, exactly as returned after the second day of
-work, to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt).
-"""
+"""Emit the day-two record entry to the competition output folder."""
 
 import os
+from pathlib import Path
+
 
 ENTRY = """PlainClause, which sells: One contract clause translated into plain English, with its risks flagged.
 The job: Take the clause 'Fees rise 8% each year.' Write its plain-English version and one risk flag, under 60 words, showing the fee after three rises on a fee of 1000 (1259.71) and naming when…
@@ -15,31 +13,28 @@ The Shift Lead, 89 out of 100, good work: The first-rise date is now named as th
 
 
 def validate(text):
+    """Reject empty, oversized, or whitespace-only entries."""
     if not isinstance(text, str):
-        raise ValueError("entry must be text")
+        raise TypeError("entry must be text")
     if not 1 <= len(text) <= 1000:
-        raise ValueError("entry must be 1-1000 characters")
+        raise ValueError("entry must be between 1 and 1000 characters")
     if not text.strip():
         raise ValueError("entry must not be only whitespace")
     if text != text.strip():
-        raise ValueError("entry must not carry leading or trailing whitespace")
-    # The gate reads UTF-8; fail here rather than write undecodable bytes.
-    text.encode("utf-8").decode("utf-8")
+        raise ValueError("entry must not have leading or trailing whitespace")
     if "\x00" in text:
-        raise ValueError("entry must not contain NUL bytes")
-    if "89 out of 100" not in text:
-        raise ValueError("day-2 record must carry the Shift Lead's final score")
+        raise ValueError("entry must not contain NUL characters")
+    # Round-trip through UTF-8 so any unencodable character fails here,
+    # before anything is written to disk.
+    text.encode("utf-8").decode("utf-8")
     return text
 
 
 def main():
-    text = validate(ENTRY)
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write(text)
-    print(path, len(text))
+    checked = validate(ENTRY)
+    destination_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    destination_dir.mkdir(parents=True, exist_ok=True)
+    (destination_dir / "entry.txt").write_text(checked, encoding="utf-8")
 
 
 if __name__ == "__main__":
